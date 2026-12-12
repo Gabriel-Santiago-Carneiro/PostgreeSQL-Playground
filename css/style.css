@@ -211,8 +211,9 @@ details{background:var(--bg);border:1px solid var(--bd)}
 #side{position:fixed;left:0;top:0;bottom:24px;height:auto;width:min(88vw,320px);z-index:30;box-shadow:4px 0 24px rgba(0,0,0,.45);border-right:1px solid var(--bd)}
 #top{flex-wrap:wrap}#top h1{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}main{padding:0 8px 20px}.tgrid{gap:8px}}
 .qnew{position:relative;margin-bottom:3px}.qnew .qadd{margin:0;font-size:15px;display:flex;gap:4px;align-items:center}.qadd small{font-size:10px}
-#nmenu{position:absolute;top:calc(100% + 4px);left:0;z-index:50;min-width:300px;display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--bd2);border-radius:6px;padding:4px;box-shadow:0 8px 28px rgba(0,0,0,.4)}
+#nmenu{position:fixed;z-index:95;box-sizing:border-box;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--bd2);border-radius:6px;padding:4px;box-shadow:0 8px 28px rgba(0,0,0,.4)}
 #nmenu[hidden]{display:none}
+#nmenu>*{flex-shrink:0}
 #nmenu button{background:none;border:0;text-align:left;border-radius:4px;color:var(--fg);padding:8px 10px;display:grid;grid-template-columns:42px 1fr;gap:1px 10px;align-items:center;font-weight:400}
 #nmenu button:hover,#nmenu button:focus{background:var(--sel);outline:none}
 #nmenu .qk{grid-row:span 2;text-align:center}#nmenu b{font-weight:600}#nmenu .d{color:var(--muted);font-size:12px}

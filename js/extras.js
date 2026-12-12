@@ -35,12 +35,6 @@ function addPreset(k){
  '<button role="menuitem" data-p="all"><span class="qk sql">3×</span><b>Pacote completo</b><span class="d">CREATE TABLE + SEED + CONSULTAS, nesta ordem</span></button>');
  nm.addEventListener('click',e=>{const b=e.target.closest('button[data-p]');if(b){nm.hidden=true;addPreset(b.dataset.p)}});}
 
-function moveTab(d){
- const i=QT.tabs.indexOf(QT.active),j=i+d;if(i<0||j<0||j>=QT.tabs.length)return;
- if(!!QT.tabs[j].pinned!==!!QT.tabs[i].pinned)return;
- [QT.tabs[i],QT.tabs[j]]=[QT.tabs[j],QT.tabs[i]];renderTabs();persist();
-}
-
 async function runAll(){
  const act=QT.active;
  if(!db){setMsg(act,'Primeiro carregue um banco (ou crie um vazio).','error');return}
@@ -375,8 +369,7 @@ $('pjimp').onclick=async()=>{try{const r=await cwDecode($('pjcode').value);const
    b.onclick=()=>{d.open=false;fn()};drop.appendChild(b)}};
  add('Arquivo',[['Projetos, ZIP e código CW1…','',openProjects]]);
  add('Editar',[['Buscar e substituir','Alt+F',openFind]]);
- add('SQL Editor',[['Executar todas as abas','',runAll],['Mover aba para a esquerda','',()=>moveTab(-1)],['Mover aba para a direita','',()=>moveTab(1)],
-  ['Nova aba: CREATE TABLE','',()=>addPreset('create')],['Nova aba: SEED / INSERT','',()=>addPreset('seed')],['Nova aba: CONSULTAS','',()=>addPreset('query')],['Pacote: CREATE + SEED + CONSULTAS','',()=>addPreset('all')]]);
+ add('SQL Editor',[['Executar todas as abas','',runAll]]);
  const fmtB=document.querySelector('#menubar [data-quick=format] small');if(fmtB)fmtB.textContent='Alt+L';
  const g=[...document.querySelectorAll('#kbd .list .g')].find(x=>x.textContent.trim()==='Tela');
  if(g)g.insertAdjacentHTML('beforebegin','<div class="g">Busca, formato e snippets</div>'+

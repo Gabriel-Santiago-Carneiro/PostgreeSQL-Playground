@@ -147,7 +147,20 @@ function initTabs(){
 }
 const nmenu=$('nmenu');
 function newTab(kind){nmenu.hidden=true;addTab(kind==='ddl'?EX_DDL:'',false,'',kind)}
-$('qadd').addEventListener('click',e=>{e.stopPropagation();nmenu.hidden=!nmenu.hidden;if(!nmenu.hidden)nmenu.querySelector('button').focus()});
+function placeMenu(){
+ if(nmenu.hidden)return;
+ const r=$('qadd').getBoundingClientRect(),vw=document.documentElement.clientWidth,vh=window.visualViewport?visualViewport.height:innerHeight,
+  below=vh-r.bottom-36,above=r.top-12,w=Math.min(340,vw-16);
+ nmenu.style.width=w+'px';
+ nmenu.style.left=Math.max(8,Math.min(r.left,vw-w-8))+'px';
+ const full=nmenu.scrollHeight+2,up=below<Math.min(full,260)&&above>below,h=Math.min(full,Math.max(80,up?above:below));
+ nmenu.style.maxHeight=h+'px';
+ nmenu.style.top=(up?r.top-4-h:r.bottom+4)+'px';
+}
+$('qadd').addEventListener('click',e=>{e.stopPropagation();nmenu.hidden=!nmenu.hidden;if(!nmenu.hidden){nmenu.scrollTop=0;placeMenu();nmenu.querySelector('button').focus({preventScroll:true})}});
+nmenu.addEventListener('click',e=>{if(!e.target.closest('button'))e.stopPropagation()});
+addEventListener('resize',placeMenu);
+addEventListener('scroll',e=>{if(e.target!==nmenu)placeMenu()},true);
 nmenu.addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(b)newTab(b.dataset.k)});
 document.addEventListener('click',()=>{nmenu.hidden=true});
 nmenu.addEventListener('keydown',e=>{if(e.key==='Escape'){nmenu.hidden=true;$('qadd').focus()}
